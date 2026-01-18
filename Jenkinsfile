@@ -21,7 +21,7 @@ pipeline {
         stage("Build") {
             steps {
                 sh "mvn clean package"
-                sh "cp target/hello-1.0.war target/boxfuse-sample-java-war-hello.war"
+                sh "cp target/test-1.0.0-SNAPSHOT target/jsp-servlet-ecommerce-website.war"
             }
         }
         stage("Deploy to Dev") {
@@ -31,7 +31,7 @@ pipeline {
             steps {
                 echo "Deploying to Dev environment..."
                 // Example deploy command:
-                // sh "scp target/boxfuse-sample-java-war-hello.war  ubuntu@<EC2_PUBLIC_IP>:/home/ubuntu/apache-tomcat-9.0.113/webapps/  "
+                // sh "scp target/jsp-servlet-ecommerce-website.war  ubuntu@<EC2_PUBLIC_IP>:/home/ubuntu/apache-tomcat-9.0.113/webapps/  "
             }
         }
         stage("Deploy to QA") {
@@ -40,7 +40,7 @@ pipeline {
             }
             steps {
                 echo "Deploying to QA environment..."
-                // sh "scp target/boxfuse-sample-java-war-hello.war ec2-user@<EC2_PUBLIC_IP>:/home/ubuntu/apache-tomcat-9.0.113/webapps/"
+                // sh "scp target/jsp-servlet-ecommerce-website.war ec2-user@<EC2_PUBLIC_IP>:/home/ubuntu/apache-tomcat-9.0.113/webapps/"
             }
         }
         stage("Deploy to Prod") {
@@ -50,7 +50,7 @@ pipeline {
             steps {
                 input message: "Deploy to Production?", ok: "Deploy"
                 echo "Deploying to Production environment..."
-                // sh "scp target/boxfuse-sample-java-war-hello.war ec2-user@<EC2_PUBLIC_IP>:/home/ubuntu/apache-tomcat-9.0.113/webapps/"
+                // sh "scp target/jsp-servlet-ecommerce-website.war ec2-user@<EC2_PUBLIC_IP>:/home/ubuntu/apache-tomcat-9.0.113/webapps/"
             }
         }
     }
