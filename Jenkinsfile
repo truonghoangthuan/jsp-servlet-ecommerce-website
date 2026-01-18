@@ -5,8 +5,8 @@ pipeline {
     }
     environment {
         DEV_HOST = "ubuntu@<DEV_EC2_IP>"
-        QA_HOST = "ec2-user@<QA_EC2_IP>"
-        PROD_HOST = "ec2-user@<PROD_EC2_IP>"
+        QA_HOST = "ubuntu@<QA_EC2_IP>"
+        PROD_HOST = "ubuntu@<PROD_EC2_IP>"
         WAR_FILE = "target/jsp-servlet-ecommerce-website.war"
     }
     stages {
@@ -52,8 +52,28 @@ pipeline {
             }
         }
     }
-    post {
-        success { echo "Pipeline completed successfully!" }
-        failure { echo "Pipeline failed. Check logs." }
+     post {
+        success {
+            echo "Pipeline completed successfully!"
+            slackSend(
+                channel: '#cicd_monitoring',
+                message: "✅ *SUCCESS* | Job: `${env.JOB_NAME}` | Build: #${env.BUILD_NUMBER} | Branch: `${params.BRANCH_NAME}`"
+            )
+        }
+        failure {
+            echo "Pipeline failed. Check logs."
+            slackSend(
+                channel: '#cicd_monitoring',
+                message: "❌ *FAILED* | Job: `${env.JOB_NAME}` | Build: #${env.BUILD_NUMBER} | Branch: `${params.BRANCH_NAME}`"
+            )
+        }
+        aborted {
+            slackSend(
+                channel: '#cicd_monitoring',
+                message: "⚠️ *ABORTED* | Job: `${env.JOB_NAME}` | Build: #${env.BUILD_NUMBER} | Branch: `${params.BRANCH_NAME}`"
+            )
+        }
     }
 }
+
+
